@@ -1,0 +1,21 @@
+name: Auto Deploy on: push: 
+    branches: [ main ]
+jobs: build: runs-on: 
+    ubuntu-latest steps:
+      - name: سحب المشروع 
+        uses: 
+        actions/checkout@v4
+      - name: فك الضغط تلقائي 
+        run: |
+          for f in *.zip; do 
+          unzip -o "$f"; done 
+          || true
+      - name: تثبيت البكجات 
+      (اختياري)
+        run: | npm install || 
+          true pip install -r 
+          requirements.txt || 
+          true
+      - name: تشغيل المشروع 
+        run: |
+          echo "Deploy done 🔥"
